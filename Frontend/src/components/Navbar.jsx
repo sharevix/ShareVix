@@ -74,6 +74,7 @@ const Navbar = () => {
 
                     <ul className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
                         <li><Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link></li>
+                        <li><Link to="/calculators" onClick={() => setMobileMenuOpen(false)}>Calculators</Link></li>
                         <li><Link to="/blogs" onClick={() => setMobileMenuOpen(false)}>Blogs</Link></li>
                         <li><Link to="/deepreports" onClick={() => setMobileMenuOpen(false)}>Deep Reports</Link></li>
                         {/* <li><Link to="/membership">Join The Membership</Link></li> */}

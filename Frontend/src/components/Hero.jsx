@@ -1,13 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import heroBg from '../assets/hero-options.jpg'
-import PayoffChart from './PayoffChart'
-import { STRATEGIES, analyse } from '../data/strategies'
+import heroBg from '../assets/hero-quant.jpg'
+import { putCallParity, yearsFromDays } from '../lib/quant'
 
-const featured = STRATEGIES.find((s) => s.id === 'bull-call-spread')
-const stats = analyse(featured.legs)
-const fmt = (v) => (typeof v === 'number' ? v.toLocaleString('en-IN') : v)
+// Illustrative numbers, matching the ShareVix put-call parity lesson
+const example = { C: 300, P: 180, S: 25000, K: 24900, days: 4, r: 0.065 }
+const pcp = putCallParity({ ...example, T: yearsFromDays(example.days) })
+const f = (v) => v.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
 
 const Hero = () => {
     return (
@@ -16,46 +16,50 @@ const Hero = () => {
 
             <div className="container hero-content">
                 <div className="hero-text">
-                    <p className="eyebrow eyebrow-light">Options trading education</p>
+                    <p className="eyebrow eyebrow-light">Quantitative options education</p>
                     <h1>
                         Understanding the market{' '}<br className="hero-break" />
                         <span className="hero-highlight">with logic and insights.</span>
                     </h1>
                     <p className="hero-desc">
-                        Learn options the structured way: payoffs, Greeks, volatility and
-                        strategies, with the logic behind every trade explained step by step.
+                        Pricing models, no-arbitrage relationships, indicator code and trading
+                        terminals. ShareVix teaches the mathematics behind option prices, not
+                        chart patterns or tips.
                     </p>
                     <div className="hero-actions">
-                        <Link to="/blogs" className="btn-solid">
-                            Start learning <ArrowRight size={18} />
+                        <Link to="/calculators" className="btn-solid">
+                            Try the calculators <ArrowRight size={18} />
                         </Link>
-                        <a href="#strategies" className="btn-outline-light">
-                            Explore strategies
-                        </a>
+                        <Link to="/blogs" className="btn-outline-light">
+                            Read the research
+                        </Link>
                     </div>
                     <div className="hero-tags">
-                        <span>Payoff diagrams</span>
-                        <span>Option Greeks</span>
-                        <span>Implied volatility</span>
-                        <span>Risk management</span>
+                        <span>Put-call parity</span>
+                        <span>Black-Scholes</span>
+                        <span>Arbitrage</span>
+                        <span>Pine Script &amp; algos</span>
                     </div>
                 </div>
 
-                <div className="hero-panel" aria-hidden="true">
+                <div className="hero-panel hero-panel-quant" aria-hidden="true">
                     <div className="hero-panel-head">
-                        <span className="hero-panel-label">Strategy breakdown</span>
-                        <span className="hero-panel-title">{featured.name}</span>
-                        <span className="hero-panel-sub">Buy 24,000 CE · Sell 24,200 CE</span>
+                        <span className="hero-panel-label">Parity check</span>
+                        <span className="hero-panel-title">Put-call parity</span>
                     </div>
-                    <div className="hero-panel-chart">
-                        <PayoffChart legs={featured.legs} width={340} height={150} lo={23700} hi={24500} dark />
+                    <div className="hero-equation">C − P = S − K·e<sup>−rT</sup></div>
+                    <div className="hero-calc-rows">
+                        <div><span>Spot S</span><strong>{f(example.S)}</strong></div>
+                        <div><span>Strike K</span><strong>{f(example.K)}</strong></div>
+                        <div><span>K·e<sup>−rT</sup> ({example.days} days, {example.r * 100}%)</span><strong>{f(pcp.discountedK)}</strong></div>
+                        <div className="sep"><span>Theoretical C − P</span><strong>{f(pcp.theoretical)}</strong></div>
+                        <div><span>Market C − P ({example.C} − {example.P})</span><strong>{f(pcp.market)}</strong></div>
                     </div>
-                    <div className="hero-panel-stats">
-                        <div><span>Max profit</span><strong className="pos">{fmt(stats.maxProfit)}</strong></div>
-                        <div><span>Max loss</span><strong className="neg">{fmt(stats.maxLoss)}</strong></div>
-                        <div><span>Breakeven</span><strong>{fmt(stats.breakevens[0])}</strong></div>
+                    <div className="hero-panel-total">
+                        <span>Deviation</span>
+                        <strong>+{f(pcp.deviation)}</strong>
                     </div>
-                    <p className="hero-panel-foot">Per unit, at expiry · illustrative premiums</p>
+                    <p className="hero-panel-foot">Illustrative prices · before costs</p>
                 </div>
             </div>
             <p className="container hero-note">

@@ -14,13 +14,14 @@ const Footer = () => {
                             </span>
                             <span className="footer-wordmark">ShareVix</span>
                         </div>
-                        <p>Options trading education, explained with logic and insights.</p>
+                        <p>Quantitative options education: understanding the market with logic and insights.</p>
                     </div>
                     <div className="footer-links">
                         <div className="link-group">
                             <h4>Explore</h4>
                             <ul>
                                 <li><Link to="/">Home</Link></li>
+                                <li><Link to="/calculators">Calculators</Link></li>
                                 <li><Link to="/blogs">Blogs</Link></li>
                                 <li><Link to="/deepreports">Deep Reports</Link></li>
                                 <li><Link to="/contact">Contact Us</Link></li>

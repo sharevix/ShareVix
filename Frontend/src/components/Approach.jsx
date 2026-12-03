@@ -4,8 +4,8 @@ const Approach = () => {
     const principles = [
         {
             num: '01',
-            title: 'Concepts before strategies',
-            desc: 'Every lesson starts with why something works. Strategies come only after the building blocks are clear.'
+            title: 'Equations before opinions',
+            desc: 'Every idea starts as an equation that can be tested on real option prices, not as a view on where the market is going.'
         },
         {
             num: '02',
