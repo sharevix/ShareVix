@@ -17,8 +17,8 @@ const Hero = () => {
                 <div className="hero-text">
                     <p className="eyebrow eyebrow-light">Stock market education</p>
                     <h1>
-                        Let's simplify<br />
-                        <span className="hero-highlight">the stock market.</span>
+                        Understand the market<br className="hero-break" />
+                        <span className="hero-highlight">before you trade it.</span>
                     </h1>
                     <p className="hero-desc">
                         Clear, structured lessons on market basics, valuation and options,

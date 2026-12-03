@@ -1442,38 +1442,16 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
 }
 
-/* Navbar and one-word wordmark */
-.navbar {
-  height: 76px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: saturate(180%) blur(8px);
-}
-
-.logo-area { gap: 12px; }
-
-.nav-logo {
-  height: 48px;
-  width: 48px;
-}
-
-.logo-text {
-  font-family: 'Outfit', 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
-  color: var(--secondary);
-  background: none;
-  -webkit-text-fill-color: var(--secondary);
-  line-height: 1;
-}
-
+/* Navbar */
 .nav-links a {
   font-weight: 500;
   color: #334155;
 }
 
 .nav-links a:hover { color: var(--primary); }
+
+/* Wordmark: original style, with the gap between "Share" and "Vix" closed */
+.logo-text { margin-right: -0.12em; }
 
 /* Shared section header */
 .section-head {
@@ -1986,6 +1964,8 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 640px) {
+  .hero-break { display: none; }
+
   .section-padding { padding: 64px 0; }
 
   .learning-grid,
@@ -2009,7 +1989,4 @@ h1, h2, h3, h4 {
 
   .latest-grid-single .latest-body h3 { font-size: 1.15rem; }
 
-  .logo-text { font-size: 1.45rem; }
-
-  .nav-logo { height: 40px; width: 40px; }
 }
