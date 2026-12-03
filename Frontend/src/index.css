@@ -2201,3 +2201,415 @@ h1, h2, h3, h4 {
 .hero-text h1 { font-size: clamp(2.3rem, 4.1vw, 3.75rem); }
 
 .worked-figure { transform: none; }
+
+/* =====================================================================
+   Options-trader redesign
+   ===================================================================== */
+
+/* Hero with AI background */
+.hero {
+  flex-direction: column;
+  justify-content: center;
+  background-color: #071A33;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  min-height: 86vh;
+}
+
+.hero-overlay {
+  background: linear-gradient(90deg,
+      rgba(5, 16, 34, 0.94) 0%,
+      rgba(7, 26, 51, 0.82) 40%,
+      rgba(7, 26, 51, 0.35) 75%,
+      rgba(7, 26, 51, 0.25) 100%);
+}
+
+.hero-content { padding: 72px 0 32px; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-tags span {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #C9D6E6;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-note {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 28px;
+  margin: 0 auto;
+}
+
+.hero-panel-sub {
+  font-size: 0.85rem;
+  color: #93A7BF;
+}
+
+.hero-panel-chart {
+  margin: 4px -6px 14px;
+}
+
+.hero-panel-chart .payoff-chart,
+.strategy-chart .payoff-chart,
+.breakdown-chart .payoff-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hero-panel-stats div {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-panel-stats span {
+  display: block;
+  font-size: 0.75rem;
+  color: #93A7BF;
+  margin-bottom: 4px;
+}
+
+.hero-panel-stats strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-panel-stats strong.pos { color: #3CC98A; }
+.hero-panel-stats strong.neg { color: #F07167; }
+
+/* Shared profit / loss colours */
+.pos { color: #1F9D63; }
+.neg { color: #D0574F; }
+
+/* Strategy library */
+.strategies { background: var(--bg-soft); }
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.strategy-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.strategy-card:hover {
+  border-color: #C5D5E8;
+  box-shadow: 0 14px 34px rgba(11, 37, 69, 0.1);
+  transform: translateY(-3px);
+}
+
+.strategy-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.strategy-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.strategy-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.tag-bull { background: #E3F5EC; color: #1F7A4F; }
+.tag-bear { background: #FBE9E7; color: #B2453D; }
+.tag-neutral { background: var(--primary-light); color: var(--primary-dark); }
+
+.strategy-chart {
+  border-radius: 10px;
+  background: #F7FAFD;
+  border: 1px solid #EDF2F8;
+  padding: 6px;
+  margin-bottom: 14px;
+}
+
+.strategy-summary {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.strategy-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.strategy-stats dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.strategy-stats dd {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--secondary);
+}
+
+.strategy-stats dd.pos { color: #1F9D63; }
+.strategy-stats dd.neg { color: #D0574F; }
+
+.strategy-note {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Greeks */
+.greeks {
+  background: linear-gradient(180deg, #0B2545 0%, #0E2E57 100%);
+  color: #fff;
+}
+
+.greeks .section-title { color: #fff; }
+.greeks .eyebrow { color: #7DB4EA; }
+.greeks .section-sub { color: #B9C7D8; }
+
+.greeks-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.greek-card {
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.greek-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(125, 180, 234, 0.45);
+}
+
+.greek-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.greek-symbol {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #1D5FA8, #3E86D6);
+}
+
+.greek-curve {
+  width: 72px;
+  height: 42px;
+  color: #7DB4EA;
+}
+
+.greek-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.greek-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #B9C7D8;
+}
+
+/* Worked strategy breakdown */
+.worked { background: #fff; }
+
+.breakdown-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 30px 70px rgba(11, 37, 69, 0.12);
+}
+
+.breakdown-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.breakdown-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.breakdown-head h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+
+.breakdown-legs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.breakdown-legs th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 8px 10px;
+  background: var(--bg-soft);
+}
+
+.breakdown-legs td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #EEF2F6;
+  color: var(--secondary);
+}
+
+.breakdown-legs td.pos,
+.breakdown-legs td.neg { font-weight: 700; }
+
+.breakdown-chart {
+  border-radius: 10px;
+  background: #F7FAFD;
+  border: 1px solid #EDF2F8;
+  padding: 6px;
+  margin-bottom: 16px;
+}
+
+.breakdown-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.breakdown-stats div {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.breakdown-stats span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.breakdown-stats strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  color: var(--secondary);
+}
+
+.breakdown-stats strong.pos { color: #1F9D63; }
+.breakdown-stats strong.neg { color: #D0574F; }
+
+.breakdown-foot {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.worked-grid { grid-template-columns: 1fr 1.2fr; }
+
+/* Approach section now sits between two white sections */
+.approach { background: var(--secondary); }
+
+@media (max-width: 1200px) {
+  .strategy-grid { grid-template-columns: repeat(2, 1fr); }
+  .greeks-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .worked-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .strategy-grid,
+  .greeks-grid { grid-template-columns: 1fr; }
+
+  .breakdown-stats { grid-template-columns: repeat(2, 1fr); }
+
+  .breakdown-card { padding: 18px; }
+
+  .hero { background-position: 70% center; }
+
+  .hero-tags { justify-content: center; }
+}
+
+.hero-note { text-align: left; width: 100%; }
+
+.section-head { max-width: 860px; }
+
+@media (max-width: 640px) {
+  .hero-note { text-align: center; }
+}
