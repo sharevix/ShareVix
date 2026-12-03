@@ -8,8 +8,10 @@ import Approach from '../components/Approach'
 import LatestArticles from '../components/LatestArticles'
 import TradingTips from '../components/TradingTips'
 import AboutOwner from '../components/AboutOwner'
+import { useSEO } from '../lib/seo'
 
 function Home() {
+  useSEO({ description: 'ShareVix teaches the mathematics of options: put-call parity, arbitrage, Black-Scholes pricing, implied volatility, the Greeks, indicator code and trading terminals, with free calculators. For education only.', path: '/' })
   return (
     <div className="home">
       <Hero />

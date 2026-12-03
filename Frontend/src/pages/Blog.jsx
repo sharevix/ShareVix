@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Calendar, User, Search, Loader, AlertCircle, ArrowRight, ChevronRight, FileText, Download } from "lucide-react";
 import "../styles/Blog.css";
 import { blogAPI } from "../services/api";
+import { useSEO } from "../lib/seo";
 
 export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
@@ -13,7 +14,7 @@ export default function Blogs() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const requestedPostId = searchParams.get("post");
 
   useEffect(() => {
@@ -34,6 +35,45 @@ export default function Blogs() {
       setSelectedPdfUrl(firstDocument.url);
     }
   }, [selectedPost, isMobile]);
+
+  const openPost = (post) => {
+    setSelectedPost(post);
+    setSearchParams({ post: String(post.id) });
+    window.scrollTo(0, 0);
+  };
+
+  const closePost = () => {
+    setSelectedPost(null);
+    setSearchParams({});
+  };
+
+  // Keep the open article in step with the address bar (browser back/forward).
+  useEffect(() => {
+    if (!blogs.length) return;
+    if (!requestedPostId) {
+      if (selectedPost) setSelectedPost(null);
+      return;
+    }
+    if (!selectedPost || String(selectedPost.id) !== requestedPostId) {
+      const match = blogs.find((post) => String(post.id) === requestedPostId);
+      if (match) setSelectedPost(match);
+    }
+  }, [requestedPostId, blogs]);
+
+  useSEO(
+    selectedPost
+      ? {
+          title: selectedPost.title,
+          description: selectedPost.description || String(selectedPost.content || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300),
+          path: `/blogs?post=${selectedPost.id}`,
+          image: selectedPost.featured_image_url,
+        }
+      : {
+          title: "Blogs: Options Mathematics Articles",
+          description: "Articles on the mathematics of options: put-call parity, Black-Scholes, the Greeks, implied volatility, the volatility index, arbitrage and how to use the ShareVix calculators.",
+          path: "/blogs",
+        }
+  );
 
   const fetchBlogs = async () => {
     try {
@@ -120,7 +160,7 @@ export default function Blogs() {
           <div className="container">
             <button
               className="back-btn"
-              onClick={() => setSelectedPost(null)}
+              onClick={closePost}
             >
               <ChevronRight size={20} /> Back to All Articles
             </button>
@@ -216,7 +256,7 @@ export default function Blogs() {
               <div className="post-footer">
                 <button
                   className="back-btn-bottom"
-                  onClick={() => setSelectedPost(null)}
+                  onClick={closePost}
                 >
                   <ChevronRight size={20} /> Back to Articles
                 </button>
@@ -304,7 +344,7 @@ export default function Blogs() {
 
                     <button
                       className="read-more-btn"
-                      onClick={() => setSelectedPost(post)}
+                      onClick={() => openPost(post)}
                     >
                       Read Article
                       <ArrowRight size={16} />

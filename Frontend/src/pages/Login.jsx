@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import LoginComponent from '../components/Auth/Login'
 import SignUpComponent from '../components/Auth/SignUp'
 import ForgotPasswordComponent from '../components/Auth/ForgotPassword'
+import { useSEO } from '../lib/seo'
 
 function Login() {
+  useSEO({ title: 'Login', path: '/login', noindex: true })
   const [authMode, setAuthMode] = useState('login') // 'login', 'signup', 'forgot'
 
   const switchToSignUp = () => setAuthMode('signup')

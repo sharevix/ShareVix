@@ -1,7 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useSEO } from '../lib/seo'
 
 const TermsOfService = () => {
+  useSEO({ title: 'Terms of Service', description: 'Terms of use for the ShareVix website, calculators and educational content.', path: '/terms' })
   return (
     <div className="container" style={{ padding: '60px 0' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>

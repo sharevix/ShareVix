@@ -66,7 +66,7 @@ const Navbar = () => {
                         <Link to="/">
                             <img src={logoImg} alt="ShareVix logo" className="nav-logo" />
                         </Link>
-                        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0' }}>
+                        <Link to="/" aria-label="ShareVix home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0' }}>
                             <span className="logo-text">Share</span>
                             <span className="logo-text-vix">Vix</span>
                         </Link>
