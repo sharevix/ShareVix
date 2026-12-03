@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-// ...existing code...
+import { useSearchParams } from "react-router-dom";
 import { Calendar, User, Search, Loader, AlertCircle, ArrowRight, ChevronRight, FileText, Download } from "lucide-react";
 import "../styles/Blog.css";
 import { blogAPI } from "../services/api";
@@ -13,6 +13,8 @@ export default function Blogs() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
+  const [searchParams] = useSearchParams();
+  const requestedPostId = searchParams.get("post");
 
   useEffect(() => {
     fetchBlogs();
@@ -47,6 +49,10 @@ export default function Blogs() {
         (typeof post.tags === 'string' && post.tags.toLowerCase() === 'blogs')
       );
       setBlogs(blogsOnly);
+      if (requestedPostId) {
+        const requested = blogsOnly.find((post) => String(post.id) === requestedPostId);
+        if (requested) setSelectedPost(requested);
+      }
     } catch (err) {
       console.error("Error fetching blogs:", err);
       setError("Failed to load blog posts. Please try again later.");

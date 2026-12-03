@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import sharevixBg from '../assets/sharevix.jpeg'
 
 const Hero = () => {
@@ -9,44 +11,30 @@ const Hero = () => {
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
         }}>
-            {/* Dark gradient overlay */}
             <div className="hero-overlay"></div>
 
             <div className="container hero-content">
                 <div className="hero-text">
-                    {/* <p className="hero-tagline">Welcome to ShareVix</p> */}
+                    <p className="eyebrow eyebrow-light">Stock market education</p>
                     <h1>
-                        Let's Simplify<br />
-                        <span className="hero-highlight">The Stock Market.</span>
+                        Let's simplify<br />
+                        <span className="hero-highlight">the stock market.</span>
                     </h1>
                     <p className="hero-desc">
-                        Master the market with Hyderabad's expert trader. From basics to advanced institutional strategies — learn options trading the right way.
+                        Clear, structured lessons on market basics, valuation and options,
+                        with every calculation shown step by step.
                     </p>
-                    {/* <div className="hero-actions">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMwNdPa6otkDswxKKmqJoqzt9lCaCXZF_gY_-86H0o009Mkw/viewform" target="_blank" rel="noopener noreferrer" className="btn-demo-glow">
-                            <div className="btn-demo-content" style={{ display: 'block', textAlign: 'left' }}>
-                                <div className="btn-demo-title">Register for the FREE Live Demo Session 🚀</div>
-                                <div className="btn-demo-date">24th May 2026 | 10:00 AM - 12:00 PM | Sunday </div>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" className="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                    </div> */}
-                    {/* <div className="hero-stats">
-                        <div className="hero-stat">
-                            <span className="hero-stat-number">10+</span>
-                            <span className="hero-stat-label">Years Experience</span>
-                        </div>
-                        <div className="hero-stat-divider"></div>
-                        <div className="hero-stat">
-                            <span className="hero-stat-number">5K+</span>
-                            <span className="hero-stat-label">Students Mentored</span>
-                        </div>
-                        <div className="hero-stat-divider"></div>
-                        <div className="hero-stat">
-                            <span className="hero-stat-number">95%</span>
-                            <span className="hero-stat-label">Success Rate</span>
-                        </div>
-                    </div> */}
+                    <div className="hero-actions">
+                        <Link to="/blogs" className="btn-solid">
+                            Read the articles <ArrowRight size={18} />
+                        </Link>
+                        <Link to="/contact" className="btn-outline-light">
+                            Contact us
+                        </Link>
+                    </div>
+                    <p className="hero-note">
+                        ShareVix is not SEBI registered. All content is for educational purposes only.
+                    </p>
                 </div>
             </div>
         </section>

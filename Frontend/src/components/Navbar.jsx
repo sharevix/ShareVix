@@ -64,11 +64,10 @@ const Navbar = () => {
                 <div className="container nav-content">
                     <div className="logo-area">
                         <Link to="/">
-                            <img src={logoImg} alt="Share Vix Logo" className="nav-logo" />
+                            <img src={logoImg} alt="ShareVix logo" className="nav-logo" />
                         </Link>
                         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0' }}>
-                            <span className="logo-text">Share</span>
-                            <span className="logo-text-vix">Vix</span>
+                            <span className="logo-text">ShareVix</span>
                         </Link>
                     </div>
 
@@ -76,7 +75,6 @@ const Navbar = () => {
                         <li><Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link></li>
                         <li><Link to="/blogs" onClick={() => setMobileMenuOpen(false)}>Blogs</Link></li>
                         <li><Link to="/deepreports" onClick={() => setMobileMenuOpen(false)}>Deep Reports</Link></li>
-                        <li><Link to="/videos" onClick={() => setMobileMenuOpen(false)}>Videos</Link></li>
                         {/* <li><Link to="/membership">Join The Membership</Link></li> */}
                         <li><Link to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link></li>
 

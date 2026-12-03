@@ -227,7 +227,7 @@ export default function Reports() {
         <div className="container">
           <div className="hero-content">
             <h1>Market Reports & Analysis</h1>
-            <p>In-depth research, market data, and expert reports to guide your trading decisions</p>
+            <p>Detailed reports on markets, strategies and valuation, written for learning</p>
           </div>
         </div>
       </section> */}
