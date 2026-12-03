@@ -73,7 +73,7 @@ function Login({ onSwitchToSignUp, onSwitchToForgotPassword }) {
       <div className="auth-card">
         <div className="auth-header">
           <h1>Welcome Back</h1>
-          <p>Login to your Share Vix account</p>
+          <p>Log in to your ShareVix account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">

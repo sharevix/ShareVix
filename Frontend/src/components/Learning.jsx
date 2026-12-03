@@ -1,52 +1,70 @@
 import React from 'react'
-import { BookOpen, Activity, ArrowRightLeft, Target } from 'lucide-react'
+import marketImg from '../assets/illustrations/market-foundations.svg'
+import valuationImg from '../assets/illustrations/valuation.svg'
+import optionsImg from '../assets/illustrations/options-fundamentals.svg'
+import strategiesImg from '../assets/illustrations/option-strategies.svg'
+import technicalImg from '../assets/illustrations/technical-analysis.svg'
+import riskImg from '../assets/illustrations/risk-management.svg'
 
 const Learning = () => {
     const topics = [
-        { 
-            title: 'Basics of Stock Market', 
-            desc: 'Master stock market basic terms and key principles for a solid foundation.',
-            icon: <BookOpen size={64} strokeWidth={1.5} color="#2563EB" /> 
+        {
+            title: 'Market foundations',
+            desc: 'How exchanges, orders, indices and settlement work, and the key terms every investor meets.',
+            image: marketImg
         },
-        { 
-            title: 'Technicals of Option', 
-            desc: 'Explore basics, Greeks, volatility, and strategies for successful trading.',
-            icon: <Activity size={64} strokeWidth={1.5} color="#10B981" /> 
+        {
+            title: 'Valuation and ratios',
+            desc: 'Reading financial statements, PE and PB ratios, WACC and discounted cash flow, with worked examples.',
+            image: valuationImg
         },
-        { 
-            title: 'Option Trading', 
-            desc: 'Master option basics and key strategies for confident trading.',
-            icon: <ArrowRightLeft size={64} strokeWidth={1.5} color="#F59E0B" /> 
+        {
+            title: 'Options fundamentals',
+            desc: 'Calls, puts, option pricing, the Greeks and implied volatility, explained from first principles.',
+            image: optionsImg
         },
-        { 
-            title: 'Technical Analysis Mastery', 
-            desc: 'Gain in-depth knowledge of charts, patterns, and indicators to enhance your market understanding.',
-            icon: <Target size={64} strokeWidth={1.5} color="#EF4444" /> 
+        {
+            title: 'Option strategies',
+            desc: 'Spreads, straddles and other structures, with the payoff, maximum risk and break-even of each.',
+            image: strategiesImg
+        },
+        {
+            title: 'Technical analysis',
+            desc: 'Charts, patterns and indicators: what they measure, and where their limits lie.',
+            image: technicalImg
+        },
+        {
+            title: 'Risk management',
+            desc: 'Position sizing, margin and drawdowns, and why controlling risk comes before chasing returns.',
+            image: riskImg
         }
     ]
 
     return (
         <section className="learning section-padding">
             <div className="container">
-                <h2 className="section-title">What you will Learn <span>Here</span></h2>
+                <div className="section-head">
+                    <p className="eyebrow">What we cover</p>
+                    <h2 className="section-title">A structured path through the market</h2>
+                    <p className="section-sub">
+                        Six areas, taught in order, so each topic builds on the one before it.
+                    </p>
+                </div>
 
                 <div className="learning-grid">
                     {topics.map((topic, index) => (
-                        <div className="learning-card" key={index}>
-                            <div className="card-icon">
-                                {topic.icon}
+                        <div className="learning-card" key={topic.title}>
+                            <div className="learning-card-image">
+                                <img src={topic.image} alt="" />
                             </div>
-                            <h3>{topic.title}</h3>
-                            <p>{topic.desc}</p>
+                            <div className="learning-card-body">
+                                <span className="learning-card-num">{String(index + 1).padStart(2, '0')}</span>
+                                <h3>{topic.title}</h3>
+                                <p>{topic.desc}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
-
-                {/* <div className="trust-bubble">
-                    <div className="avatar-pile">
-                        <span>+500 students trust Hyderabad Traders Trading</span>
-                    </div>
-                </div> */}
             </div>
         </section>
     )

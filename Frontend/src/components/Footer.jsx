@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import logoImg from '../assets/logo_copy.png'
 
 const Footer = () => {
     return (
@@ -7,18 +8,21 @@ const Footer = () => {
             <div className="container">
                 <div className="footer-content">
                     <div className="footer-brand">
-                        <h2>ShareVix</h2>
-                        <p>Empowering traders with knowledge and strategies.</p>
+                        <div className="footer-logo">
+                            <span className="footer-logo-mark">
+                                <img src={logoImg} alt="" />
+                            </span>
+                            <span className="footer-wordmark">ShareVix</span>
+                        </div>
+                        <p>Stock market education, explained clearly.</p>
                     </div>
                     <div className="footer-links">
                         <div className="link-group">
-                            <h4>Quick Links</h4>
+                            <h4>Explore</h4>
                             <ul>
                                 <li><Link to="/">Home</Link></li>
                                 <li><Link to="/blogs">Blogs</Link></li>
                                 <li><Link to="/deepreports">Deep Reports</Link></li>
-                                <li><Link to="/videos">Videos</Link></li>
-                                {/* <li><Link to="/membership">Join The Membership</Link></li> */}
                                 <li><Link to="/contact">Contact Us</Link></li>
                             </ul>
                         </div>
@@ -31,8 +35,17 @@ const Footer = () => {
                         </div>
                     </div>
                 </div>
+
+                <div className="footer-disclaimer">
+                    <strong>Disclaimer:</strong> ShareVix is not registered with SEBI as an investment
+                    adviser or research analyst. All content on this website is for educational purposes
+                    only and is not investment advice or a recommendation to buy or sell any security.
+                    Investments in the securities market are subject to market risks. Please read all
+                    related documents carefully and consult a SEBI-registered adviser before investing.
+                </div>
+
                 <div className="footer-bottom">
-                    <p>© 2026 Share Vix. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} ShareVix. All rights reserved.</p>
                 </div>
             </div>
         </footer>
