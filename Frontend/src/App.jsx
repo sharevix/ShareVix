@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import CalculatorsPage from './pages/CalculatorsPage'
 import Courses from './pages/Courses'
 import Blog from './pages/Blog'
 import Reports from './pages/Reports'
@@ -30,6 +31,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/blogs" element={<Blog />} />
+            <Route path="/calculators" element={<CalculatorsPage />} />
             <Route path="/deepreports" element={<Reports />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
