@@ -1990,3 +1990,214 @@ h1, h2, h3, h4 {
   .latest-grid-single .latest-body h3 { font-size: 1.15rem; }
 
 }
+
+/* =====================================================================
+   Visual layer: illustrated topic cards, hero example panel,
+   worked-example showcase.
+   ===================================================================== */
+
+/* Hero layout with example panel */
+.hero-content {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-panel {
+  flex: 0 0 380px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.hero-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-panel-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7DB4EA;
+}
+
+.hero-panel-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hero-panel-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #C9D6E6;
+  margin-bottom: 8px;
+}
+
+.hero-panel-row strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero-panel-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.hero-panel-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1D5FA8, #7DB4EA);
+}
+
+.hero-panel-bar-muted span { background: #93A7BF; }
+
+.hero-panel-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(29, 95, 168, 0.35);
+  border: 1px solid rgba(125, 180, 234, 0.35);
+}
+
+.hero-panel-total span {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.hero-panel-total strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.hero-panel-foot {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #93A7BF;
+}
+
+/* Illustrated topic cards */
+.learning-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.learning-card-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--primary-light);
+}
+
+.learning-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.learning-card:hover .learning-card-image img { transform: scale(1.04); }
+
+.learning-card-body { padding: 24px 26px 28px; }
+
+.learning-card-num {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* Worked example showcase */
+.worked { background: var(--bg-soft); }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.worked-text .section-title { text-align: left; }
+
+.worked-list {
+  margin: 28px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.worked-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.worked-check {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worked-figure {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(11, 37, 69, 0.16);
+  transform: rotate(0.6deg);
+}
+
+.worked-figure img {
+  width: 100%;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .hero-panel { display: none; }
+}
+
+@media (max-width: 992px) {
+  .worked-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .worked-figure { transform: none; }
+}
+
+.hero-text { max-width: 740px; }
+
+.hero-text h1 { font-size: clamp(2.3rem, 4.1vw, 3.75rem); }
+
+.worked-figure { transform: none; }

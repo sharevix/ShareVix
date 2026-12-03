@@ -9,6 +9,7 @@ import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
 import AboutOwner from '../components/AboutOwner'
 import Approach from '../components/Approach'
+import WorkedExample from '../components/WorkedExample'
 import LatestArticles from '../components/LatestArticles'
 
 function Home() {
@@ -16,6 +17,7 @@ function Home() {
     <div className="home">
       <Hero />
       <Learning />
+      <WorkedExample />
       <Approach />
       <LatestArticles />
       <TradingTips />

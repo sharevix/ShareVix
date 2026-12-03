@@ -1,37 +1,42 @@
 import React from 'react'
-import { BookOpen, Calculator, Activity, Layers, LineChart, ShieldCheck } from 'lucide-react'
+import marketImg from '../assets/illustrations/market-foundations.svg'
+import valuationImg from '../assets/illustrations/valuation.svg'
+import optionsImg from '../assets/illustrations/options-fundamentals.svg'
+import strategiesImg from '../assets/illustrations/option-strategies.svg'
+import technicalImg from '../assets/illustrations/technical-analysis.svg'
+import riskImg from '../assets/illustrations/risk-management.svg'
 
 const Learning = () => {
     const topics = [
         {
             title: 'Market foundations',
             desc: 'How exchanges, orders, indices and settlement work, and the key terms every investor meets.',
-            icon: <BookOpen size={26} strokeWidth={1.75} />
+            image: marketImg
         },
         {
             title: 'Valuation and ratios',
             desc: 'Reading financial statements, PE and PB ratios, WACC and discounted cash flow, with worked examples.',
-            icon: <Calculator size={26} strokeWidth={1.75} />
+            image: valuationImg
         },
         {
             title: 'Options fundamentals',
             desc: 'Calls, puts, option pricing, the Greeks and implied volatility, explained from first principles.',
-            icon: <Activity size={26} strokeWidth={1.75} />
+            image: optionsImg
         },
         {
             title: 'Option strategies',
             desc: 'Spreads, straddles and other structures, with the payoff, maximum risk and break-even of each.',
-            icon: <Layers size={26} strokeWidth={1.75} />
+            image: strategiesImg
         },
         {
             title: 'Technical analysis',
             desc: 'Charts, patterns and indicators: what they measure, and where their limits lie.',
-            icon: <LineChart size={26} strokeWidth={1.75} />
+            image: technicalImg
         },
         {
             title: 'Risk management',
             desc: 'Position sizing, margin and drawdowns, and why controlling risk comes before chasing returns.',
-            icon: <ShieldCheck size={26} strokeWidth={1.75} />
+            image: riskImg
         }
     ]
 
@@ -47,13 +52,16 @@ const Learning = () => {
                 </div>
 
                 <div className="learning-grid">
-                    {topics.map((topic) => (
+                    {topics.map((topic, index) => (
                         <div className="learning-card" key={topic.title}>
-                            <div className="card-icon">
-                                {topic.icon}
+                            <div className="learning-card-image">
+                                <img src={topic.image} alt="" />
                             </div>
-                            <h3>{topic.title}</h3>
-                            <p>{topic.desc}</p>
+                            <div className="learning-card-body">
+                                <span className="learning-card-num">{String(index + 1).padStart(2, '0')}</span>
+                                <h3>{topic.title}</h3>
+                                <p>{topic.desc}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
