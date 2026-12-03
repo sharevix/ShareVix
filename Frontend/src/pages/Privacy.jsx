@@ -1,7 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useSEO } from '../lib/seo'
 
 const Privacy = () => {
+  useSEO({ title: 'Privacy Policy', description: 'How ShareVix collects, uses and protects your information.', path: '/privacy' })
   return (
     <div className="container" style={{ padding: '60px 0' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>

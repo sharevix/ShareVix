@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Calendar, User, Search, Loader, AlertCircle, ArrowRight, ChevronRight, FileText, Download } from "lucide-react";
 import "../styles/Blog.css";
 import { blogAPI } from "../services/api";
+import { useSEO } from '../lib/seo'
 
 export default function Reports() {
+  useSEO({ title: 'Deep Reports', description: 'In-depth ShareVix research reports on options and market mathematics.', path: '/deepreports' })
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
