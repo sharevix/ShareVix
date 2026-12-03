@@ -14,7 +14,7 @@ const Footer = () => {
                             </span>
                             <span className="footer-wordmark">ShareVix</span>
                         </div>
-                        <p>Stock market education, explained clearly.</p>
+                        <p>Options trading education, explained with logic and insights.</p>
                     </div>
                     <div className="footer-links">
                         <div className="link-group">

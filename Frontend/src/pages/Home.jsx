@@ -10,6 +10,8 @@ import FAQ from '../components/FAQ'
 import AboutOwner from '../components/AboutOwner'
 import Approach from '../components/Approach'
 import WorkedExample from '../components/WorkedExample'
+import StrategyLibrary from '../components/StrategyLibrary'
+import Greeks from '../components/Greeks'
 import LatestArticles from '../components/LatestArticles'
 
 function Home() {
@@ -17,6 +19,8 @@ function Home() {
     <div className="home">
       <Hero />
       <Learning />
+      <StrategyLibrary />
+      <Greeks />
       <WorkedExample />
       <Approach />
       <LatestArticles />
